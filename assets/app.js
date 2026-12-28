@@ -29,7 +29,7 @@ onValue(ref(db,"globalStats/choiceCounts"),snap=>{
   globalStats={safe:v.safe||0,greed:v.greed||0,chaos:v.chaos||0,revenge:v.revenge||0};
   renderGlobalPanel();
   if(game && !game.classList.contains("hidden")) showGame();
-});
+},()=>{const panel=document.getElementById("globalPanel");if(panel)panel.textContent="전체 통계 연결을 확인해 주세요.";});
 
 function getLeaderChoice(){
   const entries=Object.entries(globalStats);
@@ -67,22 +67,26 @@ function validCode(s){return /^\d{4}$/.test(s)}
 function makeCode(){return String(1000+crypto.getRandomValues(new Uint32Array(1))[0]%9000)}
 function pid(){return "p_"+crypto.randomUUID().replace(/-/g,"")}
 
-$("createBtn").onclick=async()=>{
+async function createRoom(){
   nickname=cleanName($("nickname").value);
   if(!nickname)return msg($("setupMsg"),"닉네임을 입력해줘.",true);
-  room=makeCode(); playerId=pid(); isHost=true;
-  const roomRef=ref(db,"fateRooms/"+room);
-  const existing=await get(roomRef);
-  if(existing.exists()){ $("createBtn").click(); return; }
+  let roomRef;
+  for(let tries=0;tries<10;tries++){
+    room=makeCode(); roomRef=ref(db,"fateRooms/"+room);
+    if(!(await get(roomRef)).exists())break;
+    roomRef=null;
+  }
+  if(!roomRef)throw Error("방 코드를 생성하지 못했습니다.");
+  playerId=pid();isHost=true;
   const data={
     meta:{host:playerId,status:"lobby",round:0,maxPlayers:MAX_PLAYERS,maxRounds:MAX_ROUNDS,createdAt:Date.now()},
     players:{[playerId]:{nickname,score:0,debt:0,choice:"",spun:false,style:{safe:0,greed:0,chaos:0,revenge:0},streak:{choice:"",count:0},joinedAt:Date.now()}}
   };
   await set(roomRef,data);
   enterRoom();
-};
+}
 
-$("joinBtn").onclick=async()=>{
+async function joinRoom(){
   nickname=cleanName($("nickname").value);
   room=$("roomCode").value.trim();
   if(!nickname)return msg($("setupMsg"),"닉네임을 입력해줘.",true);
@@ -99,7 +103,24 @@ $("joinBtn").onclick=async()=>{
     style:{safe:0,greed:0,chaos:0,revenge:0},streak:{choice:"",count:0},joinedAt:Date.now()
   });
   enterRoom();
-};
+}
+let setupBusy=false;
+async function connectRoom(action){
+  if(setupBusy)return;
+  setupBusy=true;
+  $("createBtn").disabled=$("joinBtn").disabled=true;
+  try{await action();}
+  catch(error){
+    console.warn("Fate room connection failed", error);
+    room="";playerId="";isHost=false;roomData=null;
+    msg($("setupMsg"),"방에 연결하지 못했어. 잠시 후 다시 시도해줘.",true);
+  }finally{
+    setupBusy=false;
+    $("createBtn").disabled=$("joinBtn").disabled=false;
+  }
+}
+$("createBtn").onclick=()=>connectRoom(createRoom);
+$("joinBtn").onclick=()=>connectRoom(joinRoom);
 
 function enterRoom(){
   $("roomDisplay").textContent=room;
