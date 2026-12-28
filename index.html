@@ -33,6 +33,27 @@ h1,h2,h3{letter-spacing:-.035em;line-height:1.18;overflow-wrap:anywhere}h2{font-
 @media(max-width:600px){body{background-attachment:scroll}input:not([type=range]):not([type=color]),select,textarea{font-size:16px}button{overflow-wrap:anywhere}.fw-footer{padding-bottom:64px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none!important}button:hover{transform:none!important}}
 header .logo{background:#fcfbff!important;padding:5px 8px!important;border-radius:10px!important}.badge:not(.warn):not(.break){background:var(--fw-soft);color:#e9d7ff}.notice:not(.danger){background:#353954;color:#e3e5ff}.danger{background:#5a2e3e;color:#ffd3dc}.choice.selected,.player.me{border-color:var(--fw-accent);background:var(--fw-soft)}.leaderTag{color:#fbd597!important}.choice{color:var(--fw-ink)}.choiceGrid,.scoreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.room{color:#e1caff}#wheel{width:min(390px,100%);height:auto;aspect-ratio:1}.styleBar{background:#4c4e70}#setup>h1{color:#e2ccff;font-size:clamp(2rem,6vw,3.2rem)}#seran-kit{background:transparent;color:#27334a}@media(max-width:360px){.choiceGrid{grid-template-columns:1fr}}
 </style>
+<style id="fw-grid-inspired-layout-20261229">
+/* GRID-inspired project-specific play hierarchy. Layout only; default palette, modes, mechanics and records preserved. */
+body:not([data-fw-global-theme]) #setup,body:not([data-fw-global-theme]) #game,body:not([data-fw-global-theme]) #lobby,body:not([data-fw-global-theme]) #result{max-width:1050px}
+body:not([data-fw-global-theme]) #setup{border-top:4px solid var(--fw-accent)}
+body:not([data-fw-global-theme]) #setup .grid{gap:12px}
+body:not([data-fw-global-theme]) #setup .grid>div{min-width:0;border:1px solid var(--fw-border);border-radius:13px;padding:12px;background:var(--fw-sub)}
+body:not([data-fw-global-theme]) #setup #practiceBtn{background:var(--fw-accent);color:var(--fw-on-accent);margin-top:10px;min-height:50px;width:100%}
+body:not([data-fw-global-theme]) #game{border-top:4px solid var(--fw-accent);padding:clamp(10px,2vw,22px)}
+body:not([data-fw-global-theme]) #game>div:first-child{background:var(--fw-sub);border:1px solid var(--fw-border);border-radius:12px;padding:10px 12px}
+body:not([data-fw-global-theme]) #game .scoreGrid{gap:7px;margin:10px 0}
+body:not([data-fw-global-theme]) #game .scoreGrid>*{min-width:0;padding:9px;border-radius:10px;text-align:center;font-variant-numeric:tabular-nums}
+body:not([data-fw-global-theme]) #game .wheelWrap{background:radial-gradient(circle,#614e7f35,transparent 65%),#1b1c35;border:1px solid var(--fw-border);border-radius:16px;padding:9px;margin:9px 0}
+body:not([data-fw-global-theme]) #wheel{width:min(100%,360px);height:auto;aspect-ratio:1;max-width:100%}
+body:not([data-fw-global-theme]) #spinStatus{background:#30314e;border:1px solid var(--fw-border);border-radius:10px;padding:10px;font-weight:750}
+body:not([data-fw-global-theme]) #game .choiceGrid{gap:8px}
+body:not([data-fw-global-theme]) #game .choice{height:100%;padding:12px;line-height:1.35;min-height:78px}
+body:not([data-fw-global-theme]) #game .choice.selected{padding:11px;box-shadow:0 0 0 2px #c8adff55}
+body:not([data-fw-global-theme]) #game .actions>#spinBtn{min-height:50px}
+@media(min-width:860px){body:not([data-fw-global-theme]) #game:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}body:not([data-fw-global-theme]) #game>:is(div:first-child,.scoreGrid,#fateBreakBanner,.card,#eventBox){grid-column:1/-1}body:not([data-fw-global-theme]) #game>div:first-child{grid-row:1}body:not([data-fw-global-theme]) #game .scoreGrid{grid-row:2}body:not([data-fw-global-theme]) #fateBreakBanner{grid-row:3}body:not([data-fw-global-theme]) #game .wheelWrap{grid-column:1;grid-row:4/span 4;margin:0}body:not([data-fw-global-theme]) #game #spinStatus,body:not([data-fw-global-theme]) #game>h3,body:not([data-fw-global-theme]) #game .choiceGrid,body:not([data-fw-global-theme]) #game>.actions{grid-column:2;margin:0!important}body:not([data-fw-global-theme]) #game #spinStatus{grid-row:4}body:not([data-fw-global-theme]) #game>h3{grid-row:5}body:not([data-fw-global-theme]) #game .choiceGrid{grid-row:6}body:not([data-fw-global-theme]) #game>.actions{grid-row:7}body:not([data-fw-global-theme]) #eventBox{grid-row:8}body:not([data-fw-global-theme]) #game>.card:last-child{grid-row:9}}
+@media(max-width:650px){body:not([data-fw-global-theme]) #setup .grid{grid-template-columns:1fr}body:not([data-fw-global-theme]) #game .wheelWrap{padding:6px}body:not([data-fw-global-theme]) #wheel{width:min(100%,280px)}body:not([data-fw-global-theme]) #game .choice{min-height:72px;padding:9px;font-size:13px}body:not([data-fw-global-theme]) #game .scoreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}body:not([data-fw-global-theme]) #game .choice.selected{padding:8px}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -44,6 +65,7 @@ header .logo{background:#fcfbff!important;padding:5px 8px!important;border-radiu
 <section id="setup" class="card">
   <h1>FormWheel Fate</h1>
   <p>내 선택과 이전 라운드의 행동이 다음 Wheel에 영향을 주는 운명형 멀티플레이 게임.</p>
+  <button class="btn secondary" id="practiceBtn">혼자 연습 (오프라인)</button>
   <div class="grid">
     <div>
       <label>닉네임</label>
@@ -66,7 +88,6 @@ header .logo{background:#fcfbff!important;padding:5px 8px!important;border-radiu
       • 선택만 Firebase에 저장 · 점수는 모두 같은 규칙으로 계산</p>
     </div>
   </div>
-  <button class="btn secondary" id="practiceBtn">혼자 연습 (오프라인)</button>
   <div id="setupMsg" class="notice hidden"></div>
   <div class="card" style="margin-top:16px;box-shadow:none;border-style:dashed" id="globalPanel">
     <p style="margin:0">친선 전용: 공개 순위·전체 통계는 갱신하지 않습니다. 결과 계산은 공개 규칙이므로 경쟁용 무작위성은 보장하지 않습니다.</p>
