@@ -19,7 +19,7 @@
 <link rel="canonical" href="https://semicolonxss.github.io/Formwheel_Fate/">
 <meta property="og:url" content="https://semicolonxss.github.io/Formwheel_Fate/">
 </head>
-<body><div role="note" style="position:relative;z-index:1;box-sizing:border-box;max-width:58rem;margin:12px auto;padding:10px 13px;border:1px solid #e3bc72;border-radius:10px;background:#fff7e9;color:#624414;font:14px/1.55 system-ui"><strong>🚧 온라인 대전·통계 공사 중</strong><div>대전 방에 연결하거나 전체 선택 통계를 갱신할 수 없어요.</div></div>
+<body><div role="note" style="position:relative;z-index:1;box-sizing:border-box;max-width:58rem;margin:12px auto;padding:10px 13px;border:1px solid #e3bc72;border-radius:10px;background:#fff7e9;color:#624414;font:14px/1.55 system-ui"><strong>🚧 친선 UID 방 권한 적용 대기</strong><div>친선 방은 검증된 운영 규칙 적용 후 연결됩니다. 연습 모드는 즉시 이용할 수 있어요.</div></div>
 <div class="app">
 <header>
   <a class="logo fw-hub-logo" href="https://semicolonxss.github.io/Formwheel/" aria-label="FormWheel 메인으로 이동"><span class="fw-hub-form">Form</span><span class="fw-hub-icon" aria-hidden="true"></span><span class="fw-hub-wheel">Wheel</span></a>
@@ -48,12 +48,13 @@
       • 행동 기록에 따라 Wheel 구성 변화<br>
       • 운명의 빚이 쌓이면 FATE BREAK 발생<br>
       • 호스트가 다음 라운드를 진행<br>
-      • 점수와 Fate 상태는 Firebase에 실시간 저장</p>
+      • 선택만 Firebase에 저장 · 점수는 모두 같은 규칙으로 계산</p>
     </div>
   </div>
+  <button class="btn secondary" id="practiceBtn">혼자 연습 (오프라인)</button>
   <div id="setupMsg" class="notice hidden"></div>
   <div class="card" style="margin-top:16px;box-shadow:none;border-style:dashed" id="globalPanel">
-    <p style="margin:0">전체 게임 통계를 불러오는 중...</p>
+    <p style="margin:0">친선 전용: 공개 순위·전체 통계는 갱신하지 않습니다. 결과 계산은 공개 규칙이므로 경쟁용 무작위성은 보장하지 않습니다.</p>
   </div>
 </section>
 
@@ -110,19 +111,19 @@
   <p>이번 게임의 최종 결과</p>
   <div id="finalScores" class="scoreGrid"></div>
   <div class="actions">
-    <button class="btn" id="againBtn">로비로 돌아가기</button>
+    <button class="btn" id="againBtn">새 방 / 연습 시작</button>
     <a class="btn secondary" href="https://semicolonxss.github.io/Formwheel/">메인으로</a>
   </div>
   <div class="card" style="margin-top:18px;box-shadow:none;border-style:dashed">
     <h3>🏆 전체 게임 통합 리더보드</h3>
-    <p style="margin-top:-6px">FormWheel의 모든 게임(Form · Wheel · Quiz · Battle · Fate) 기록 중 최고 점수</p>
+    <p style="margin-top:-6px">공개 기록은 변경하지 않습니다.</p>
     <div id="globalLeaderboard"><p style="color:#9aa0ae">불러오는 중...</p></div>
   </div>
 </section>
 <div class="footer">FormWheel Fate · Firebase Realtime Database</div>
 </div>
 
-<script type="module" src="./assets/app.js?v=20261228-connection-retry"></script>
+<script type="module" src="./assets/app.js?v=20261228-fate-v2"></script>
 <script type="module" src="https://semicolonxss.github.io/Formwheel/assets/live-presence.js?v=20261017-duration"></script>
 <script>
 /* Secol Random 8: optional helpers, independent of multiplayer state */
