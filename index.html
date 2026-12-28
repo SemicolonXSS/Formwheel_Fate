@@ -18,6 +18,21 @@
 <meta name="description" content="랜덤한 선택과 결과를 이용해 플레이하는 운 게임.">
 <link rel="canonical" href="https://semicolonxss.github.io/Formwheel_Fate/">
 <meta property="og:url" content="https://semicolonxss.github.io/Formwheel_Fate/">
+
+<style id="fw-studio-redesign-20261228">
+/* Formwheel interface refresh: visual only. Game data and control bindings unchanged. */
+:root{color-scheme:dark;--fw-page-bg:#14152e;--fw-surface:#252642;--fw-sub:#30314e;--fw-ink:#f3f0ff;--fw-muted:#bec0d8;--fw-border:#535578;--fw-accent:#c8adff;--fw-on-accent:#292040;--fw-soft:#403653;--fw-focus:#c8adff;--fw-radius:14px}
+*{box-sizing:border-box}html,body{min-height:100%;background-color:var(--fw-page-bg);color:var(--fw-ink)}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;line-height:1.5;background-image:radial-gradient(ellipse at 12% 0%,#403653 0%,transparent 52%),radial-gradient(ellipse at 96% 26%,#30314e 0%,transparent 44%);background-attachment:fixed}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.18;overflow-wrap:anywhere}h2{font-size:clamp(1.15rem,3vw,1.45rem)}a:not(.fw-hub-logo){text-underline-offset:3px}label{overflow-wrap:anywhere}input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),select,textarea{color:var(--fw-ink);background:var(--fw-page-bg);border:1px solid var(--fw-border);border-radius:12px;max-width:100%;min-width:0}input::placeholder,textarea::placeholder{color:var(--fw-muted);opacity:1}
+.app .card{background:var(--fw-surface);color:var(--fw-ink);border:1px solid var(--fw-border);border-radius:22px;box-shadow:0 8px 30px #03081438;min-width:0}
+.choice,.room,.player,.score,.event{background:var(--fw-sub);color:var(--fw-ink);border:1px solid var(--fw-border);min-width:0;overflow-wrap:anywhere}
+.btn:not(.secondary):not(.ghost){background:var(--fw-accent);color:var(--fw-on-accent);border:1px solid transparent;font-weight:800;border-radius:12px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.btn.secondary,.btn.ghost{background:var(--fw-soft);color:var(--fw-ink);border:1px solid var(--fw-border);border-radius:12px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.app p,.choice small,.status,.styleLegend,.footer{color:var(--fw-muted)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--fw-focus);outline-offset:3px}button:disabled{cursor:not-allowed}button,summary{touch-action:manipulation}button{font-weight:700}summary{cursor:pointer}button:disabled{transform:none}.fw-footer{color:var(--fw-muted)}.fw-footer button{color:inherit;background:transparent}button:not(:disabled):hover{filter:brightness(1.08)}.fw-hub-logo{filter:none}
+.fw-hub-logo{background:#f9f8f5!important;padding:6px 9px!important;border-radius:9px!important}.fw-dialog p{color:#333!important}
+@media(max-width:600px){body{background-attachment:scroll}input:not([type=range]):not([type=color]),select,textarea{font-size:16px}button{overflow-wrap:anywhere}.fw-footer{padding-bottom:64px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none!important}button:hover{transform:none!important}}
+header .logo{background:#fcfbff!important;padding:5px 8px!important;border-radius:10px!important}.badge:not(.warn):not(.break){background:var(--fw-soft);color:#e9d7ff}.notice:not(.danger){background:#353954;color:#e3e5ff}.danger{background:#5a2e3e;color:#ffd3dc}.choice.selected,.player.me{border-color:var(--fw-accent);background:var(--fw-soft)}.leaderTag{color:#fbd597!important}.choice{color:var(--fw-ink)}.choiceGrid,.scoreGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.room{color:#e1caff}#wheel{width:min(390px,100%);height:auto;aspect-ratio:1}.styleBar{background:#4c4e70}#setup>h1{color:#e2ccff;font-size:clamp(2rem,6vw,3.2rem)}#seran-kit{background:transparent;color:#27334a}@media(max-width:360px){.choiceGrid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div class="app">
